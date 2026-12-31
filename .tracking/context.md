@@ -9,7 +9,7 @@
 <!-- /ref:user-prefs -->
 
 <!-- ref:current-status -->
-- **Active branch:** `master` — PR #12 **merged** (JSONL event log, Phase 3.2 + iterate() decomposition refactor); `feat/progress-logging` is the only branch still unmerged
+- **Active branch:** `master` — PR #12 **merged** (JSONL event log, Phase 3.2 + iterate() decomposition refactor); `feat/progress-logging`'s three commits are in `master` too, under other ids: the branch holds nothing of its own
 - **Completed:** Phase 3 fully done — 3.2 (JSONL event log) was the last non-optional item; PR #11 (store/extractor logging + queue_width) merged earlier
 - **Event log:** `events.py` — EventLog Protocol + JsonlEventLog + NullEventLog + `default_event_log`; Conductor emits 6 lifecycle event types; `session_end` guaranteed via finally; stop reasons: sufficient / audit_failed / queue_exhausted / max_iterations / single_pass / abandoned / error; files at `output/events/events-{session_id}.jsonl`
 - **Conductor:** `iterate()` decomposed into named step helpers (session 19) — deque queue, `queue_width=2`, `seen` dedup, filter-then-islice enqueue; accepts `events` sink; pattern documented as `ref:function-decomposition`
