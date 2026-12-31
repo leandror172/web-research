@@ -24,7 +24,7 @@ ways the checker cannot see. Verified classification (2026-07-21, 18 orphans):
 
 | Category | Blocks | Action |
 |---|---|---|
-| **Consumed by role**, via `.claude/handoff/registry.yaml` + `.claude/resume.yaml` | `user-prefs`, `session-reading-guide`, `deferred` | **Keep** — deleting breaks `resume.sh` at session start |
+| **Consumed by role**, via `.tracking/handoff/registry.yaml` + `.tracking/resume.yaml` | `user-prefs`, `session-reading-guide`, `deferred` | **Keep** — deleting breaks `st-resume` at session start |
 | **Invoked by name** from CLAUDE.md (`ref-lookup.sh <key>`) or read by path | `local-model-conventions`, `indexing-convention` | **Keep** |
 | **Background / rationale** — research docs nothing needs at runtime | 8 `ddd-*`, `agent-naming-convention`, `mvp-spike-plan`, `quick-memory-web-research`, `vision-web-research`, `extraction-pipeline-issues` | **Keep content.** By this file's own two-tier rule these are `§`-pointer material, not `ref:` blocks — demoting them is an editorial decision, not cleanup |
 
@@ -126,12 +126,11 @@ register, and no `ref-lookup.sh <key>` call in CLAUDE.md or a skill.
 |--------|---------|
 | `.claude/tools/ref-lookup.sh KEY` | Print a `[ref:KEY]` block by key (no args = list all keys) |
 | `.claude/tools/check-ref-integrity.py` | Find broken ref tags and malformed blocks |
-| `.claude/tools/resume.sh` | **Run at session start** — prints status, last Next, reading guide, decisions, commits |
-| `.claude/tools/rotate-session-log.sh` | Rotate the current session log into `.claude/archive/` |
-| `.claude/tools/handoff-harvest.sh` | Harvest session content for the handoff pipeline |
-| `.claude/tools/handoff/run-handoff.sh` | Handoff pipeline entry point (session-tracking overlay) |
-| `.claude/resume.yaml` | **Config** for `resume.sh` — ordered step list; edit to reorder/retitle/filter sections |
-| `.claude/handoff/registry.yaml` | Register mapping roles → (file, ref key); renaming a ref updates read + write in one edit |
+| `st-resume [<arc>] [--out]` (or `.claude/tools/resume.sh`, a shim over it) | Session-start summary: status, last Next, reading guide, decisions, commits |
+| `st-handoff --draft`, then `--payload` and `--id` | Session end — the `session-handoff` skill drives it; one file per session in `.tracking/sessions/` |
+| `st-arc list` · `start` · `adopt` · `bind` · `close` | The lines of work (arcs) of this repository |
+| `.tracking/resume.yaml` | **Config** for `st-resume` — ordered step list; edit to reorder/retitle/filter sections |
+| `.tracking/handoff/registry.yaml` | Register mapping roles → (file, ref key); renaming a ref updates read + write in one edit |
 | `Makefile` | Dev convenience commands — `make logs`, `make test`, `make help` (**repo root only**) |
 
 ## Archives

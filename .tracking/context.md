@@ -20,10 +20,20 @@
 - **Next:** Phase 4.1 (`/research` skill) or 3.1 (CLI batch, optional)
 <!-- /ref:current-status -->
 
+---
+
+## Watch List
+
+Which open tasks matter now, and how far each is. An arc's handoff writes the arc's own list; this one
+changes only for what concerns every arc.
+
+<!-- ref:watch-list -->
+<!-- /ref:watch-list -->
+
 <!-- ref:resume-steps -->
 ## Resuming Work
 
-**On session start:** run `.claude/tools/resume.sh` — outputs current status, next task, recent commits in ~40 lines.
+**To resume:** `st-resume --out` (or `st-resume <arc> --out` for one line of work) — the summary goes to a file, and the answer lists its sections.
 For deeper context: `ref-lookup.sh current-status` | `ref-lookup.sh active-decisions` | `ref-lookup.sh vision`
 **Research docs (design decisions, architecture, DDD patterns):** `/mnt/i/workspaces/llm/docs/research/`
 **Quick memory (current status of web-research design):** `/mnt/i/workspaces/llm/docs/research/QUICK-MEMORY.md`
@@ -80,3 +90,17 @@ Spike plan: `/mnt/i/workspaces/llm/docs/research/mvp-spike-plan.md`
 | 4.1 `/research` MCP skill | `tools/web-research/web_research/mcp/server.py`; tool QUICK.md | Wrap existing 3 MCP tools into a workflow skill |
 | (T-05) Event-log replay tooling | KNOWLEDGE.md § "Event Log Design"; `web_research/events.py` | Schema + stop-reason taxonomy are the contract |
 <!-- /ref:session-reading-guide -->
+
+---
+
+## Quick Pointers
+
+<!-- ref:quick-pointers -->
+| What | Where |
+|------|-------|
+| Shared tasks (an arc's own: `.tracking/arcs/<arc>/tasks.md`) | `.tracking/tasks.md` |
+| Shared context: status, reading guide, decisions, preferences | `.tracking/context.md` |
+| Session entries | `.tracking/sessions/`, `.tracking/arcs/<arc>/sessions/`; sessions 1 to 19: `.claude/session-log.md`, `.claude/archive/` |
+| Project rules & constraints | `CLAUDE.md` |
+| Where every topic is | `.claude/index.md` |
+<!-- /ref:quick-pointers -->
